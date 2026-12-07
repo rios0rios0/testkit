@@ -7,7 +7,7 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 ### Bootstrap and Dependencies
 - Ensure the Go version declared in `go.mod` is installed
 - Work from the repository root
-- `go mod tidy` -- downloads and organizes dependencies (takes ~2 seconds)
+- `go mod tidy` -- downloads and organizes dependencies
 - `go mod download` -- ensures all dependencies are available
 
 ### Build Process
@@ -17,8 +17,7 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 
 ### Testing
 - `go test ./... -v` -- runs all tests with verbose output
-- `go test ./... -cover -coverprofile=coverage.out` -- runs tests with coverage (~95.9% coverage). Takes ~0.16 seconds.
-- `go tool cover -html=coverage.out -o coverage.html` -- generates HTML coverage report
+- `go test ./... -cover -coverprofile=coverage.out` -- runs tests with coverage
 - All tests must pass before making changes
 
 ### Code Quality
@@ -37,8 +36,7 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 - `/` -- root module directory
 - `pkg/test/` -- main library package (`github.com/rios0rios0/testkit/pkg/test`)
 - `cmd/example/main.go` -- example application demonstrating all features
-- `pkg/test/*.go` -- main library files (builder.go, factory.go, examples.go, doc.go)
-- `pkg/test/*_test.go` -- comprehensive test files with 95.9% coverage
+- `pkg/test/*_test.go` -- test files
 - `go.mod` -- module definition and required Go version
 - `Makefile` -- build targets provided via shared pipeline makefiles
 - `README.md` -- project documentation and usage examples
@@ -57,14 +55,13 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 
 ### Project Documentation
 - `README.md` -- comprehensive project overview, installation, and usage examples
-- `CHANGELOG.md` -- track version history and document breaking changes
-- `CONTRIBUTING.md` -- development guidelines, code style, and contribution process
+- `CHANGELOG.md` -- version history, generated from chlog fragments at release time
+- `CONTRIBUTING.md` -- contribution workflow; links the development guide for code style and testing
 - **ALWAYS** write a changelog fragment with `chlog new --kind <Kind> --body '...'` and commit it from `.changes/unreleased/` -- CHANGELOG.md is generated from the fragments and is never edited by hand
-- **ALWAYS** follow contributing guidelines for code style and testing requirements
 
 ### Making Changes
 - Read CONTRIBUTING.md before making modifications
-- Follow semantic versioning guidelines documented in CHANGELOG.md
+- Mark backward-incompatible public API changes with `chlog new --breaking` (see the chlog section below)
 - Update documentation when adding new features or changing APIs
 - Ensure all examples in README.md continue to work after changes
 
