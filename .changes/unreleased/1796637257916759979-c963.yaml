@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'refreshed `.github/copilot-instructions.md` to drop pasted timings and coverage figures and the untracked `coverage.html` report command, describe `CHANGELOG.md` as generated, and point breaking changes at `chlog new --breaking`, and removed the changelog rule `AGENTS.md` repeated beside its generated chlog block'
-time: '2026-12-07T09:54:17.91669896Z'

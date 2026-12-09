@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.3.10] - 2026-12-09
+
+### Changed
+
+- refreshed `.github/copilot-instructions.md` to drop pasted timings and coverage figures and the untracked `coverage.html` report command, describe `CHANGELOG.md` as generated, and point breaking changes at `chlog new --breaking`, and removed the changelog rule `AGENTS.md` repeated beside its generated chlog block
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.3.9] - 2026-11-16
 
 ### Changed
