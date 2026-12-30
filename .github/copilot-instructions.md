@@ -57,7 +57,7 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 - `README.md` -- comprehensive project overview, installation, and usage examples
 - `CHANGELOG.md` -- version history, generated from chlog fragments at release time
 - `CONTRIBUTING.md` -- contribution workflow; links the development guide for code style and testing
-- **ALWAYS** write a changelog fragment with `chlog new --kind <Kind> --body '...'` and commit it from `.changes/unreleased/` -- CHANGELOG.md is generated from the fragments and is never edited by hand
+- Write a changelog fragment for every change with `chlog new --kind <Kind> --body '...'` and commit it from `.changes/unreleased/` -- CHANGELOG.md is generated from the fragments and is never edited by hand, and `chlog check` fails the build when a fragment is missing
 
 ### Making Changes
 - Read CONTRIBUTING.md before making modifications
@@ -68,7 +68,7 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 ## Common Tasks
 
 ### Testing Changes
-- ALWAYS run: `go test ./... -v && go run cmd/example/main.go`
+- After every change, run: `go test ./... -v && go run cmd/example/main.go`
 - For validation changes: Create a UserBuilder and test both valid and invalid inputs
 - For new builder types: Test Build(), Clone(), Reset(), and error handling
 
@@ -77,7 +77,6 @@ Testkit is a Go module providing a modular builder framework to streamline test 
 - Embed BaseBuilder for common functionality
 - Implement validation in With* methods when IsValidationEnabled() is true
 - Return errors from Build() when HasErrors() is true
-- ALWAYS test Clone() and Reset() functionality
 
 ### Code Style
 - Follow existing patterns: a doc comment on every exported symbol, and a justification on every `//nolint`
